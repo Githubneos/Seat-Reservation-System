@@ -1,0 +1,105 @@
+# Seat Reservation System Pseudocode
+
+## Set up the seats
+```
+FOR each row 1 to 5
+    FOR each letter A to F
+        create an available seat
+        IF row is 1 or 2: category = Premium, price = 25
+        ELSE IF row is 3 or 4: category = Standard, price = 18
+        ELSE: category = Economy, price = 12
+```
+
+## Load reservations
+```
+IF file does not exist
+    keep all seats available
+ELSE
+    FOR each line in the file
+        IF line is blank or a comment
+            ignore it
+        ELSE IF line is valid
+            mark that seat reserved
+        ELSE
+            skip it and remember a warning
+    IF there are warnings
+        back up the file and show the warnings
+```
+
+## Show or refresh the screen
+```
+FOR each seat
+    IF reserved: show red with customer name
+    ELSE: show green with "Available"
+update the summary
+```
+
+## Reserve a seat
+```
+get the chosen seats
+FOR each chosen seat
+    IF none chosen, seat does not exist, or seat is reserved
+        show message and stop
+ask for customer name
+IF user cancels: stop
+IF name is empty or too long: show message and stop
+mark seats reserved with name, date and confirmation number
+save
+update screen and show category and price
+```
+
+## Cancel a reservation
+```
+get the chosen seats
+FOR each chosen seat
+    IF none chosen, seat does not exist, or seat is not reserved
+        show message and stop
+ask "Are you sure?"
+IF yes
+    mark seats available and clear the customer details
+    save
+    update screen
+```
+
+## Search
+```
+get search text
+IF text is empty: show message
+ELSE IF text is a seat number: result = that seat
+ELSE: result = reserved seats with a matching name
+IF nothing found: show "not found"
+ELSE: show seat, customer, category, price and status
+```
+
+## Calculate the summary
+```
+reserved = 0, revenue = 0
+FOR each seat
+    IF reserved
+        add 1 to reserved and to its category
+        add price to total revenue and to its category revenue
+available = 30 - reserved
+```
+
+## Save reservations
+```
+FOR each reserved seat
+    write: seat, price, date, confirmation number, name
+write to a temporary file first
+replace the old file with it
+```
+
+## Clear all (administrator)
+```
+IF user confirms
+    mark all seats available
+    save and update screen
+```
+
+## Handle errors
+```
+IF the file cannot be read
+    show warning and block changes
+IF saving fails
+    undo the change and show an error
+```
