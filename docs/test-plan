@@ -1,0 +1,15 @@
+# Seat Reservation System Test Plan
+
+| Test | Action / Input | Expected Result |
+|------|----------------|-----------------|
+| Reserve a Premium seat | Reserve 2C for Alex | Seat becomes reserved; customer and price are displayed |
+| Reserve a Standard seat | Reserve 3B for "Smith, Ann" | Seat becomes reserved; customer and price are displayed |
+| Reserve an already reserved seat | Reserve 2C again | Reservation is rejected |
+| Cancel a reservation | Cancel 3B and choose Yes | 3B becomes available |
+| Cancel an available seat | Cancel 1A | Cancellation is rejected |
+| Search for a reservation | Search "alex" | Seat 2C details are shown |
+| Search for a missing reservation | Search "Taylor" | Not found message |
+| Verify the summary | Also reserve 5F for Jordan, then 4D and 4E for Sam | 4 reserved, 26 available, $73.00; 1 Premium, 2 Standard, 1 Economy |
+| Reload saved reservations | Close and restart program | 2C, 4D, 4E and 5F remain reserved |
+| Missing reservation file | Start program with no reservation file | All 30 seats available; no crash |
+| Malformed file data | File with good lines and bad lines | Good lines load; warning shown; no crash |
