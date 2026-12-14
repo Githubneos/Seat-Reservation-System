@@ -1,1 +1,60 @@
+# Seat Reservation System Design.md
 
+## Purpose
+Reserve and cancel seats in a theater with 30 seats, and save the reservations.
+
+## Seat information
+Seat number, category, price, reserved or not, customer name, date and confirmation number.
+
+- Rows 1-2: Premium, $25
+- Rows 3-4: Standard, $18
+- Row 5: Economy, $12
+
+## Classes
+- `Seat`: one seat
+- `SeatManager`: reserve, cancel, search and totals
+- `ReservationFileHandler`: load and save
+- `ReservationFrame`: the window (extends `JFrame`)
+- `Main`: starts the program
+
+Seats are stored in a 2D array (5 rows, 6 columns).
+
+## GUI
+Seat buttons (green = available, red = reserved), text boxes, action buttons, a summary, pop-up messages and an Admin menu to clear all.
+
+```
+              SCREEN              SUMMARY
+  1A  1B  1C  1D  1E  1F          Reserved
+  2A  2B  2C  2D  2E  2F          Available
+  3A  3B  3C  3D  3E  3F          Revenue
+  4A  4B  4C  4D  4E  4F
+  5A  5B  5C  5D  5E  5F
+
+  Seat: [____]  [Reserve] [Cancel]
+  Search: [____]  [Search]
+```
+
+## Reserve
+Pick a seat, check it is available, enter a name, save and update the screen.
+
+## Cancel
+Pick a seat, check it is reserved, confirm, save and update the screen.
+
+## Search
+Search by seat number or name. Show the details, or a "not found" message.
+
+## File
+`data/reservations.txt` has one line per reserved seat:
+
+`2C,25.00,2026-12-13,C4F9A1,Alex`
+
+The order is seat, price, date, confirmation number, name.
+
+## Errors
+- No file: start with all seats available.
+- Bad line: skip it, warn the user and keep a backup.
+- File cannot be read or saved: show a message and do not change the data.
+- Wrong seat or empty name: show a message.
+
+## Main methods
+`reserve()`, `cancel()`, `search()`, `load()`, `save()`, `refreshDisplay()`
